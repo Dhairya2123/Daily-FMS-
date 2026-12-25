@@ -5,17 +5,30 @@ const redirectTo=location.origin+location.pathname.replace(/index\.html$/,'')
 let db,owner='',accountEmail='',cloudActive=false,cloudRev=0,baseline='',queueTimer,writing=false,reading=false,otherCopy=null,authEpoch=0,networkIssue=false
 const tableName='daily_fms_planners'
 const unsentKey=id=>'daily-fms-pending:'+id
-function signInPanel(){
+let googleReady=cfg.google
+function signInPanel(signup=false){
  if(!db)return toast('Sign-in service unavailable. Reload to try again.')
  if(owner){
   let box=empty('Signed in as '+E(accountEmail))
-  if(cloudActive)box+=empty('Your cloud planner is separate from this browser’s original local profile. Export a backup before replacing any entries.')+btn('Export this planner','backup()')+btn('Retry sync','refreshCloud()')+btn('Import original local planner','importLocal()')
-  else box+=empty('Your browser entries stay local until you choose to copy them.')+btn('Open my cloud planner','refreshCloud()')
+  if(cloudActive)box+=empty('Your cloud planner is separate from this browser’s original local profile. Export a backup before replacing any entries.')+btn('Export this planner','backup()')+btn('Retry sync','dlg.close();refreshCloud()')+btn('Import original local planner','importLocal()')
+  else box+=empty('Your browser entries stay local until you choose to copy them.')+btn('Open my cloud planner','dlg.close();refreshCloud()')
   if(otherCopy)box+=empty('A newer version is saved on another device. Download your version before choosing.')+btn('Use cloud version','chooseVersion(false)')+btn('Replace cloud with this version','chooseVersion(true)')
   modal('Cloud account',box+btn('Sign out on this device','logoutCloud()'),()=>{},null,'Close')
   return
  }
- modal('Sign in to Daily FMS',empty('Use the same account on your devices. Local tasks stay here until you import them.')+field('Email address','email','','email','required autocomplete=email')+(cfg.google?btn('Continue with Google','googleLogin()'):'')+empty('Open the email link in this browser.'),f=>{sendLink(f.email)},null,'Send sign-in link')
+ const title=signup?'Create account':'Sign in'
+ modal(title,empty('Use the same email on both devices. Your local planner stays separate until you import it.')+field('Email address','email','','email','required autocomplete=email')+field('Password','password','','password','required minlength=8 autocomplete='+(signup?'new-password':'current-password'))+btn(signup?'Already registered? Sign in':'New here? Create account','signInPanel('+!signup+')')+(googleReady?btn('Continue with Google','googleLogin()'):'')+(!signup?btn('Email a sign-in link',"requestEmailLink()"):''),f=>{emailLogin(f,signup)},null,title)
+}
+function requestEmailLink(){
+ modal('Email sign-in link',field('Email address','email','','email','required autocomplete=email')+empty('Open the link in this browser.'),f=>{sendLink(f.email)},null,'Send link')
+}
+async function emailLogin(f,signup){
+ try{
+ const login={email:f.email.trim(),password:f.password}
+ const {data,error}=signup?await db.auth.signUp({...login,options:{emailRedirectTo:redirectTo}}):await db.auth.signInWithPassword(login)
+ if(error)return toast(error.message)
+ if(!data.session)modal('Check your email',empty('Open the confirmation link, then return here and sign in with your email and password.'),()=>{},null,'OK')
+ }catch{toast('Could not reach Supabase. Check your connection.')}
 }
 async function sendLink(email){
  try{const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:redirectTo}})
@@ -128,6 +141,7 @@ function accountChanged(user){
 function startAuth(){
  if(!configured)return
  if(!window.supabase){toast('Cloud service unavailable. Local mode is active.');return}
+ fetch(cfg.url+'/auth/v1/settings',{headers:{apikey:cfg.publishableKey}}).then(r=>r.json()).then(settings=>{googleReady=settings.external?.google===true}).catch(()=>{})
  db=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{flowType:'pkce',storageKey:'daily-fms-auth-v1',detectSessionInUrl:true}})
  db.auth.onAuthStateChange((event,s)=>{if(event==='SIGNED_OUT'||s?.user)setTimeout(()=>accountChanged(s?.user),0)})
  setInterval(()=>{if(!document.hidden&&owner)refreshCloud()},15000)
