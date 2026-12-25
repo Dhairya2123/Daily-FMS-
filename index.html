@@ -240,7 +240,7 @@ function life(){
 function examDate(){modal('CFA exam',field('Exam date','exam',D.exam,'date','required'),f=>{D.exam=f.exam})}
 let lastDate=today(),lastMinute=''
 init()
-if(configured){const sdk=document.createElement("script");sdk.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js";sdk.onload=startAuth;sdk.onerror=()=>toast("Sign-in service unavailable. Local mode is active.");document.head.appendChild(sdk)}
+if(configured&&typeof document.createElement==='function'){const sdk=document.createElement("script");sdk.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js";sdk.onload=startAuth;sdk.onerror=()=>toast("Sign-in service unavailable. Local mode is active.");document.head.appendChild(sdk)}
 setInterval(()=>{timerDisplay();let now=new Date(),stamp=today()+pad(now.getHours())+pad(now.getMinutes());if(lastMinute!==stamp){tick();lastMinute=stamp;if(lastDate!==today()){if(key===lastDate)key=today();lastDate=today();render()}if(D.alerts)tasks(today()).filter(t=>!t.done&&t.time===pad(now.getHours())+':'+pad(now.getMinutes())).forEach(t=>notify(t.name))}},1000)
 
 function validBackup(x){
