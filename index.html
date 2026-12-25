@@ -11,7 +11,7 @@ input,textarea,select{padding:10px 12px;background:color-mix(in srgb,var(--ink) 
 @media(max-width:760px){main{padding:0 12px 25px}.grid{display:flex;flex-direction:column;gap:10px}header{flex-wrap:wrap;padding:13px 0;gap:10px}nav{order:3;width:100%;justify-content:space-around}nav button{flex-direction:column;gap:3px;padding:6px 11px;font-size:13px}.hero strong{font-size:62px}.ring strong{font-size:31px}.logo{font-size:24px}.logo i{width:29px;height:29px}.toolbar{flex-wrap:wrap}.toolbar>*{flex-wrap:wrap}.btn{padding:8px 12px}section{padding:15px}.hero .row{gap:5px}.wide{display:none}.week>*:nth-child(8n+1){position:sticky;left:0;background:var(--panel)}}
 @media(min-width:1131px) and (max-width:1250px){section{padding:13px}h3{letter-spacing:.6px}.moods{gap:0}.moods svg{width:18px}.glass{width:42px}.row{gap:6px}}@media(max-width:380px){.hero strong{font-size:52px}.hero .ring strong{font-size:28px}.hero .bottom{flex-wrap:wrap}.dots{gap:2px}}.week button{overflow-wrap:anywhere}.week>div{min-width:0}.week>div:not(:first-child){cursor:pointer}.week>div:hover{box-shadow:inset 0 0 0 1px var(--a)}.heat button:hover{outline:1px solid var(--a)}.hero .ring small{letter-spacing:1px;text-transform:uppercase}body{font-variant-numeric:tabular-nums}@media(min-width:761px){main{max-width:1600px;padding:0 2vw 32px 94px}nav{position:fixed;inset:0 auto 0 0;z-index:4;flex-direction:column;align-items:stretch;border-radius:0;background:var(--panel);padding:18px 8px;width:74px;overflow:auto;box-shadow:3px 0 16px #0002}nav.open{width:190px}nav button{justify-content:flex-start;padding:13px 19px;min-height:45px;border-radius:12px;gap:14px}nav button svg{width:19px;height:19px}nav:not(.open) span{display:none}nav .active,nav .active:hover{background:var(--t);color:var(--a)}nav.open~div{margin-left:auto}body:has(nav.open) main{padding-left:210px}}@media(max-width:1330px) and (min-width:761px){body:has(nav.open) main{padding-left:94px}nav.open{box-shadow:0 0 0 100vw #0008}section{grid-column:span 6}.plan{grid-row:auto}.full{grid-column:span 12}}
 @media(max-width:760px){nav{justify-content:flex-start;overflow-x:auto;border-radius:14px}nav button{min-width:66px}nav button:first-child{display:none}.clock{display:none}.status{order:4}.toolbar input{max-width:100%}header .logo{font-size:22px}header>.row{gap:5px}.week{min-width:980px}}
-.heading{font:42px display}.status{font-size:13px;color:var(--dim)}.line{padding:10px 0;border-bottom:1px solid var(--line)}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cell{min-height:113px;background:color-mix(in srgb,var(--ink) 4%,transparent);padding:5px;border-radius:10px;overflow:hidden}.cell button{display:block;text-align:left;width:100%}.cell .event{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.current{outline:1px solid var(--a);background:var(--t)}.child{margin-left:10px;border-left:2px solid var(--t);padding:5px 0 5px 9px}.kpi{display:flex;flex-wrap:wrap;gap:12px}.kpi>div{flex:1;min-width:125px;background:var(--line);padding:14px;border-radius:13px}.kpi strong{display:block;font-size:34px;margin-top:9px}.chart{height:150px;display:flex;align-items:end;gap:5px}.chart button{background:var(--a);flex:1;min-height:4px;padding:0;border-radius:6px 6px 2px 2px}.focus{text-align:center;padding:36px 0}.focus strong{font-size:clamp(72px,12vw,170px)}.focus .row{justify-content:center}.ring circle:last-child{animation:fill .5s ease-out}@keyframes fill{from{stroke-dasharray:0 100}}.photo{width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:12px}.quiet header,.quiet section:not(:first-child){display:none}.quiet main{padding:6vh 3vw}.quiet section:first-child{grid-column:span 12}.event{cursor:grab}.tabrow{display:flex;gap:7px;flex-wrap:wrap}.tabrow button{border-radius:22px;background:var(--line);padding:9px 15px}.tabrow button.selected{background:var(--a)}.report{break-inside:avoid}.muted{overflow-wrap:anywhere}a{color:var(--a)}.resize{display:flex;justify-content:space-between;gap:8px;align-items:center;cursor:grab}.resize select{width:115px}.resize input{width:auto}dialog{max-height:92dvh;overflow:auto}form{grid-template-columns:minmax(0,1fr)}@media(max-width:760px){.cal{gap:2px}.cell{min-height:68px;padding:2px}.cell button{padding:5px 1px;font-size:12px;text-align:center}.cell .event{display:none}.heading{font-size:34px}.kpi>div{min-width:100px}.kpi strong{font-size:29px}}@media print{body{background:white!important;color:black!important;--ink:black!important;--dim:#444!important}header,button:not(.chart button),nav,.tabrow{display:none!important}section{display:block;break-inside:avoid;background:white!important;box-shadow:none;margin:12px 0}.grid{display:block}main{padding:0!important}.chart button{print-color-adjust:exact}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><main></main><dialog></dialog><div id=toast hidden></div>
+.heading{font:42px display}.status{font-size:13px;color:var(--dim)}.line{padding:10px 0;border-bottom:1px solid var(--line)}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cell{min-height:113px;background:color-mix(in srgb,var(--ink) 4%,transparent);padding:5px;border-radius:10px;overflow:hidden}.cell button{display:block;text-align:left;width:100%}.cell .event{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.current{outline:1px solid var(--a);background:var(--t)}.child{margin-left:10px;border-left:2px solid var(--t);padding:5px 0 5px 9px}.kpi{display:flex;flex-wrap:wrap;gap:12px}.kpi>div{flex:1;min-width:125px;background:var(--line);padding:14px;border-radius:13px}.kpi strong{display:block;font-size:34px;margin-top:9px}.chart{height:150px;display:flex;align-items:end;gap:5px}.chart button{background:var(--a);flex:1;min-height:4px;padding:0;border-radius:6px 6px 2px 2px}.focus{text-align:center;padding:36px 0}.focus strong{font-size:clamp(72px,12vw,170px)}.focus .row{justify-content:center}.ring circle:last-child{animation:fill .5s ease-out}@keyframes fill{from{stroke-dasharray:0 100}}.photo{width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:12px}.quiet header,.quiet section:not(:first-child){display:none}.quiet main{padding:6vh 3vw}.quiet section:first-child{grid-column:span 12}.event{cursor:grab}.tabrow{display:flex;gap:7px;flex-wrap:wrap}.tabrow button{border-radius:22px;background:var(--line);padding:9px 15px}.tabrow button.selected{background:var(--a)}.report{break-inside:avoid}.muted{overflow-wrap:anywhere}a{color:var(--a)}.resize{display:flex;justify-content:space-between;gap:8px;align-items:center;cursor:grab}.resize select{width:115px}.resize input{width:auto}dialog{max-height:92dvh;overflow:auto}form{grid-template-columns:minmax(0,1fr)}@media(max-width:760px){.cal{gap:2px}.cell{min-height:68px;padding:2px}.cell button{padding:5px 1px;font-size:12px;text-align:center}.cell .event{display:none}.heading{font-size:34px}.kpi>div{min-width:100px}.kpi strong{font-size:29px}}@media print{body{background:white!important;color:black!important;--ink:black!important;--dim:#444!important}header,button:not(.chart button),nav,.tabrow{display:none!important}section{display:block;break-inside:avoid;background:white!important;box-shadow:none;margin:12px 0}.grid{display:block}main{padding:0!important}.chart button{print-color-adjust:exact}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}.sheetScroll{overflow:auto;max-width:100%;max-height:65vh;margin:12px 0}.sheetScroll table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:14px}.sheetScroll td{border:1px solid var(--line);min-width:70px;max-width:280px;white-space:pre-wrap;overflow-wrap:anywhere;padding:9px}.sheetScroll tr:first-child td{position:sticky;top:0;background:var(--panel);color:var(--a);font-weight:bold}#tableBody,#importPreview{min-width:0;max-width:100%}dialog:has(#importPreview){width:min(94vw,690px)}#importPreview .sheetScroll{max-height:170px}dialog:has(#importPreview) form{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}dialog:has(#importPreview) form>*:not(label){grid-column:1/-1}dialog:has(#importPreview) label{min-width:0}dialog:has(#importPreview) .row label{flex:1}@media(max-width:760px){header>.row.wrap{width:100%;justify-content:space-between}header>.row.wrap button{font-size:13px}dialog:has(#importPreview){padding:14px}}@media(min-width:761px){nav{overflow-y:auto}}</style><main></main><dialog></dialog><div id=toast hidden></div>
 <script src="./supabase-config.js"></script>
 <script src="./sync.js"></script>
 <script>
@@ -111,15 +111,225 @@ function codeBox(){modal('Setup code',field('Copy or replace this JSON. Applying
 
 
 </script><script>
-const names=['Today','Planner','Goals','Habits','Focus','Analytics','Life','Journal','Settings'],icons=['Today','Week','Year','list','M12 6a8 8 0 1 0 .01 0M9 2h6M12 10v5l3 1','Move','heart','Notes','Me'],row=(x,c='')=>'<div class="row wrap '+c+'">'+x+'</div>',end=x=>'<div class="end wrap">'+x+'</div>',panel=(title,x,n=12,ic='spark',right='')=>card(n,title,ic,x,right),act=(s,a)=>B(s,a,'btn hot'),btn=(s,a)=>B(s,a,'btn'),tabs=(items,cur,prop)=>'<div class=tabrow>'+items.map((x,i)=>B(x,prop+'='+i+';render()',i===cur?'selected':'')).join('')+'</div>',select=(label,name,options,val)=>'<label>'+label+'<select name="'+name+'">'+options.map(x=>{let [v,t]=Array.isArray(x)?x:[x,x];return '<option value="'+E(v)+'" '+(val==v?'selected':'')+'>'+E(t)+'</option>'}).join('')+'</select></label>',flag=(label,n,v)=>'<label><input type=checkbox name="'+n+'" '+(v?'checked':'')+'> '+label+'</label>',kpis=o=>'<div class=kpi>'+Object.entries(o).map(([s,v])=>'<div><small>'+s+'</small><strong>'+E(v)+'</strong></div>').join('')+'</div>',range=(k,n)=>Array.from({length:n},(_,i)=>shift(k,i)),sum=a=>a.reduce((x,y)=>x+Number(y||0),0),avg=a=>a.length?+(sum(a)/a.length).toFixed(1):0,delta=(a,b)=>Math.round((date(a)-date(b))/86400000),monthStart=k=>k.slice(0,7)+'-01',nextMonth=(k,n)=>{let d=date(monthStart(k));d.setMonth(d.getMonth()+n);return iso(d)},monthDays=k=>range(monthStart(k),delta(nextMonth(k,1),monthStart(k))),titleDate=k=>fmt(k,{month:'long',year:'numeric'})
+const names=['Today','Planner','Goals','Habits','Focus','Analytics','Life','Journal','Settings','Tables'],icons=['Today','Week','Year','list','M12 6a8 8 0 1 0 .01 0M9 2h6M12 10v5l3 1','Move','heart','Notes','Me','list'],row=(x,c='')=>'<div class="row wrap '+c+'">'+x+'</div>',end=x=>'<div class="end wrap">'+x+'</div>',panel=(title,x,n=12,ic='spark',right='')=>card(n,title,ic,x,right),act=(s,a)=>B(s,a,'btn hot'),btn=(s,a)=>B(s,a,'btn'),tabs=(items,cur,prop)=>'<div class=tabrow>'+items.map((x,i)=>B(x,prop+'='+i+';render()',i===cur?'selected':'')).join('')+'</div>',select=(label,name,options,val)=>'<label>'+label+'<select name="'+name+'">'+options.map(x=>{let [v,t]=Array.isArray(x)?x:[x,x];return '<option value="'+E(v)+'" '+(val==v?'selected':'')+'>'+E(t)+'</option>'}).join('')+'</select></label>',flag=(label,n,v)=>'<label><input type=checkbox name="'+n+'" '+(v?'checked':'')+'> '+label+'</label>',kpis=o=>'<div class=kpi>'+Object.entries(o).map(([s,v])=>'<div><small>'+s+'</small><strong>'+E(v)+'</strong></div>').join('')+'</div>',range=(k,n)=>Array.from({length:n},(_,i)=>shift(k,i)),sum=a=>a.reduce((x,y)=>x+Number(y||0),0),avg=a=>a.length?+(sum(a)/a.length).toFixed(1):0,delta=(a,b)=>Math.round((date(a)-date(b))/86400000),monthStart=k=>k.slice(0,7)+'-01',nextMonth=(k,n)=>{let d=date(monthStart(k));d.setMonth(d.getMonth()+n);return iso(d)},monthDays=k=>range(monthStart(k),delta(nextMonth(k,1),monthStart(k))),titleDate=k=>fmt(k,{month:'long',year:'numeric'})
 let planTab=1,lifeTab=0,period=1,expanded=false,quiet=false,layout=false,statusText='Local',syncBusy=false,conflict=false,pending,rev='',prev='',dirty=false,ready=false,session=0,dragIndex=-1
 const cardNames=['Overview','Clear your head','Top 3','Day plan','Water','Sleep','Move','Habits','Reading','Check-in','Streaks','Goals','My list','Daily notes']
+// Dashboard insert. Read workbook values locally without executing formulas.
+const cellText=v=>String(v??'').trim()
+function csvGrid(s){
+ s=s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')
+ const first=s.split('\n')[0],sep=first.includes('\t')?'\t':first.split(';').length>first.split(',').length?';':','
+ let rows=[],r=[],v='',quoted=false
+ for(let i=0;i<=s.length;i++){
+  let c=s[i]??'\n'
+  if(c==='"'&&(quoted||!v)){if(quoted&&s[i+1]==='"'){v+='"';i++}else quoted=!quoted}
+  else if(!quoted&&(c===sep||c==='\n')){r.push(v.trim());v='';if(r.length>100)throw Error('Use up to 100 columns.');if(c==='\n'){rows.push(r);r=[];if(rows.length>5002)throw Error('Use up to 5,000 data rows.')}}
+  else v+=c
+ }
+ if(quoted)throw Error('An entry has an unclosed quotation mark.')
+ return rows
+}
+async function workbookSheets(buffer){
+ const bytes=new Uint8Array(buffer),dv=new DataView(buffer),u=i=>dv.getUint16(i,true),n=i=>dv.getUint32(i,true),decoder=new TextDecoder()
+ let p=bytes.length-22,files=new Map()
+ while(p>=0&&p>bytes.length-65600&&n(p)!==0x06054b50)p--
+ if(p<0||n(p)!==0x06054b50||u(p+10)>2000)throw Error('Choose an unencrypted .xlsx file or export a CSV.')
+ let count=u(p+10);p=n(p+16)
+ for(let i=0;i<count;i++){
+  if(n(p)!==0x02014b50)throw Error('Damaged workbook.')
+  let name=decoder.decode(bytes.subarray(p+46,p+46+u(p+28)))
+  files.set(name,[n(p+42),n(p+20),u(p+10)]);p+=46+u(p+28)+u(p+30)+u(p+32)
+ }
+ async function read(name){
+  if(!files.has(name))return ''
+  let [off,len,method]=files.get(name),start=off+30+u(off+26)+u(off+28),data=bytes.subarray(start,start+len)
+  if(method===0)return decoder.decode(data)
+  if(method!==8||typeof DecompressionStream==='undefined')throw Error('Use a recent browser or export CSV.')
+  const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader()
+  let parts=[],size=0
+  for(;;){let {value,done}=await stream.read();if(done)break;if((size+=value.length)>12e6){await stream.cancel();throw Error('Sheet is too large.')}parts.push(value)}
+  return new Blob(parts).text()
+ }
+ const decode=v=>v.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|apos|quot);/gi,(_,s)=>s[0]==='#'?String.fromCodePoint(s[1]==='x'?parseInt(s.slice(2),16):+s.slice(1)):({amp:'&',lt:'<',gt:'>',apos:"'",quot:'"'})[s])
+ const attr=(s,k)=>decode((s.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"'))||[])[1]||'')
+ const strings=s=>[...s.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)].map(m=>decode(m[1])).join('')
+ const shared=[...(await read('xl/sharedStrings.xml')).matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g)].map(m=>strings(m[1]))
+ const wb=await read('xl/workbook.xml'),rels=await read('xl/_rels/workbook.xml.rels'),rel=new Map()
+ for(let [tag] of rels.matchAll(/<Relationship\b[^>]*>/g))rel.set(attr(tag,'Id'),attr(tag,'Target').replace(/^\/?xl\//,''))
+ let styles=await read('xl/styles.xml'),formats=new Map()
+ for(let [t] of styles.matchAll(/<numFmt\b[^>]*>/g))formats.set(+attr(t,'numFmtId'),attr(t,'formatCode').replace(/"[^"]*"/g,''))
+ const xf=[...(styles.split('<cellXfs')[1]||'').split('</cellXfs>')[0].matchAll(/<xf\b[^>]*>/g)].map(([t])=>+attr(t,'numFmtId'))
+ const sheets=[]
+ for(let [tag] of wb.matchAll(/<sheet\b[^>]*>/g)){
+  let path='xl/'+rel.get(attr(tag,'r:id'));if(!files.has(path)||attr(tag,'state').includes('idden'))continue
+  sheets.push({name:attr(tag,'name'),read:async()=>{
+   const xml=await read(path),rows=[]
+   for(let [,attrs,body] of xml.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
+    if(!body)continue
+    let ref=attr(attrs,'r').match(/^([A-Z]+)(\d+)$/);if(!ref)continue
+    let i=+ref[2]-1,j=[...ref[1]].reduce((a,b)=>26*a+b.charCodeAt(0)-64,0)-1
+    let v=decode(body.match(/<v\b[^>]*>([\s\S]*?)<\/v>/)?.[1]||''),t=attr(attrs,'t'),f=xf[+attr(attrs,'s')],fmt=formats.get(f)||''
+    if(t==='inlineStr')v=strings(body)
+    else if(t==='s')v=shared[+v]||''
+    else if(t==='b')v=v==='1'?'TRUE':'FALSE'
+    else if(v!==''&&(!t||t==='n')&&Number.isFinite(+v)){
+     if((f>=14&&f<=17)||f===22||/[dy]/i.test(fmt))v=new Date(Math.round(+v-(/date1904="(1|true)"/.test(wb)?24107:25569))*86400000).toISOString().slice(0,10)
+     else if(f===9||f===10||fmt.includes('%'))v=+(+v*100).toFixed(4)+'%'
+     else if((f>=18&&f<=21)||/h:/i.test(fmt))v=new Date(Math.round(+v*86400000)).toISOString().slice(11,16)
+    }
+    if(!cellText(v))continue
+    if(i>5000||j>=100)throw Error('Use up to 5,000 rows and 100 columns.')
+    ;(rows[i]??=[])[j]=cellText(v)
+   }
+   return Array.from(rows,r=>r||[])
+  }})
+ }
+ if(!sheets.length)throw Error('No readable worksheets found.')
+ return sheets
+}
+function importDay(v){
+ if(!v)return ''
+ let s=v.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/)
+ if(s)v=s[3]+'-'+pad(s[2])+'-'+pad(s[1])
+ if(/^\d{5}$/.test(v))v=new Date((+v-25569)*86400000).toISOString().slice(0,10)
+ return /^\d{4}-\d\d-\d\d$/.test(v)&&iso(date(v))===v?v:null
+}
+function makeRows(rows,opt,state){
+ const items=[],seen=new Set(),kind=opt.kind
+ let skipped=0,errors=[],dupes=0
+ function add(x){
+  const id=JSON.stringify([x.k,x.name.toLowerCase(),x.time])
+  if(seen.has(id)){dupes++;return}
+  seen.add(id);items.push(x)
+ }
+ if(kind==='Tasks')state.tasks.forEach(t=>add(t))
+ if(kind==='Habits')state.habits.forEach(t=>add({name:t.name,k:t.start}))
+ if(kind==='Goals')state.goals.forEach(t=>add({name:t.name,k:String(t.yr)}))
+ if(kind==='Notes')state.notes.split('\n').filter(Boolean).forEach(name=>add({name}))
+ items.length=0;dupes=0
+ for(let i=opt.first;i<opt.last;i++){
+  const r=rows[i]||[],get=k=>cellText(r[opt[k]])
+  if(!r.some(cellText))continue
+  if(kind==='Table'){items.push(r);continue}
+  const name=get('title'),k=importDay(get('day')),time=get('time')
+  if(!name){skipped++;continue}
+  if(k===null||time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)){errors.push(i+1);continue}
+  if(kind==='Tasks'){
+   for(let [label,flag] of [[name,get('done')],[get('extra'),get('extraDone')]]){
+    if(!label)continue
+    if(flag&&!/^(true|false|yes|no|done|complete|completed|pending|open|0|1|✓|x|☑|☐|not done)$/i.test(flag)){errors.push(i+1);continue}
+    add({name:label,k,time,done:/^(true|yes|done|complete|completed|1|✓|x|☑)$/i.test(flag)})
+   }
+  }else if(kind==='Goals')add({name,k:(k||key).slice(0,4),deadline:k})
+  else if(kind==='Habits')add({name,k:k||key})
+  else add({name:(k?k+' · ':'')+name})
+ }
+ return {items,skipped,errors,dupes}
+}
+let importJob=null
+function insertMenu(){
+ importJob=null
+ const quick=[['Task','edit()'],['Goal','goal()'],['Habit','habit()'],['Note',"go('Journal')"],['Life entry','record()']]
+ modal('Insert',row(quick.map(([s,a])=>btn('+ '+s,'dlg.close();'+a)).join(''))+'<div class=sub>From a spreadsheet</div>'+empty('Upload an Excel or CSV file, or paste rows from Sheets. Preview before saving.')+'<input aria-label="Upload spreadsheet" type=file accept=".xlsx,.csv,.tsv" onchange="loadInsert(this.files[0])">'+field('Paste a table with column headings','paste','','area')+btn('Preview pasted rows',"loadInsert(null,document.querySelector('[name=paste]').value)")+(D.tables?.length?btn('View saved tables',"dlg.close();go('Tables')"):'')+empty(demo?'Sample mode. Switch to your personal planner to save personal data.':cloudActive?'Saving to your signed-in account.':'Local mode. Sign in first for cloud storage.'),()=>{},null,'Close')
+}
+async function loadInsert(file,paste){
+ if(!file&&!paste?.trim())return
+ const original=D
+ try{
+  if((file?.size||paste?.length)>5e6)throw Error('Choose a file smaller than 5 MB.')
+  let sheets=file&&/\.xlsx$/i.test(file.name)?await workbookSheets(await file.arrayBuffer()):[{name:'Data',read:async()=>csvGrid(file?await file.text():paste)}]
+  if(!dlg.open||D!==original)return
+  importJob={original,sheets,name:file?.name.replace(/\.[^.]+$/,'')||'Pasted data',sheet:0,kind:'Table'}
+  await pickSheet(0)
+ }catch(e){if($('#error'))$('#error').textContent=e.message}
+}
+async function pickSheet(n){
+ let job=importJob
+ try{
+  job.sheet=n;job.loading=true;const rows=await job.sheets[n].read()
+  if(job!==importJob||job.sheet!==n||!dlg.open||job.original!==D)return
+  if(!rows.length||!rows.some(r=>r.some(cellText))){job.rows=[[]];job.header=1;job.last=1;mapInsert();$('#error').textContent='Empty worksheet. Select a different sheet.';return}
+  job.loading=false;job.rows=rows;job.header=rows.findIndex(r=>r.some(c=>/^(date|task|work|name|title|goal|habit|note)$/i.test(c)))+1||1
+  if(job.kind==='Table')job.header=1;job.last=rows.length;mapInsert()
+ }catch(e){if($('#error'))$('#error').textContent=e.message}
+}
+function mapInsert(){
+ const j=importJob,rows=j.rows,header=rows[j.header-1]||[],width=Math.max(...rows.map(r=>r.length)),cols=Array.from({length:width},(_,i)=>[String(i),String(i+1)+' · '+(header[i]||'Untitled').slice(0,55)])
+ function col(label,k,re,required=false){let idx=header.findIndex(v=>re.test(cellText(v)));return select(label,k,required?cols:[['','Ignore'],...cols],idx<0?(required?'0':''):String(idx))}
+ const kind=j.kind
+ let form=select('Worksheet','sheet',j.sheets.map((s,i)=>[i,s.name]),j.sheet)+select('Insert as','kind',['Table','Tasks','Goals','Habits','Notes'],kind)+row(field('Header row','header',j.header,'number','min=1 max='+rows.length)+field('Last row','last',j.last,'number','min=1 max='+rows.length))
+ if(kind==='Table')form+=field('Table name','titleText',j.name,'text','required maxlength=100')+empty('Preserves the selected rows as a searchable dashboard table. Choose row 1 for the entire sheet.')
+ else form+=col('Title / text','title',/^(name|title|work|task|goal|habit|note|description)$/i,true)+col(kind==='Goals'?'Deadline':kind==='Habits'?'Start date':'Date','day',/^(date|deadline|due date|start date)$/i)+(kind==='Tasks'?col('Time','time',/^time$/i)+col('Completed','done',/^(done|status|completed)$/i)+col('Second task','extra',/revision|second task/i)+col('Second task completed','extraDone',/revision done|second task done/i):'')+empty('Dates use YYYY-MM-DD or DD/MM/YYYY. Times use HH:MM. Existing items are skipped.')
+ modal('Import preview',form+'<div id=importPreview></div>'+empty(demo?'This will only change the sample.':cloudActive?'Destination · '+E(accountEmail):'Destination · This browser'),()=>commitInsert(),null,'Insert')
+ const f=$('form')
+ f.elements.sheet.onchange=e=>pickSheet(+e.target.value)
+ f.elements.kind.onchange=e=>{j.kind=e.target.value;j.header=j.kind==='Table'?1:rows.findIndex(r=>r.some(c=>/^(date|task|work|name|title|goal|habit|note)$/i.test(c)))+1||1;mapInsert()}
+ f.elements.header.onchange=e=>{j.header=Math.max(1,Math.min(rows.length,Math.floor(+e.target.value)));mapInsert()}
+ f.oninput=()=>previewInsert()
+ previewInsert()
+}
+function previewInsert(){
+ const j=importJob,f=Object.fromEntries(new FormData($('form'))),kind=j.kind
+ j.last=Math.min(j.rows.length,Math.floor(+f.last))
+ let res=makeRows(j.rows,{...f,kind,first:j.header,last:j.last},D)
+ let summary=res.items.length+' '+(kind==='Table'?'rows':kind.toLowerCase())+' · '+res.dupes+' duplicates · '+res.skipped+' blank titles'
+ const example=kind==='Table'?[j.rows[j.header-1],...res.items.slice(0,4)]:res.items.slice(0,5).map(x=>[x.k||'',x.name,x.done?'✓':''])
+ $('#importPreview').innerHTML='<b>'+summary+'</b>'+tableView(example)+(res.errors.length?empty('Check dates, times or statuses in rows '+res.errors.slice(0,8).join(', ')):'')
+ return {...res,f}
+}
+function commitInsert(){
+ const j=importJob
+ if(j.loading)return 'Wait for the selected sheet or select another sheet.';if(j.original!==D||otherCopy)return 'Profile changed. Reopen Insert.'
+ if(owner&&!cloudActive)return 'Wait for cloud sync before importing.'
+ const {items,errors,f}=previewInsert()
+ if(+f.sheet!==j.sheet||+f.header!==j.header||errors.length||!items.length)return 'Check the selected range and mappings.'
+ let next=structuredClone(D)
+ if(j.kind==='Table'){
+  const rows=[j.rows[j.header-1],...items]
+  next.tables??=[]
+  if(next.tables.some(t=>JSON.stringify(t.rows)===JSON.stringify(rows)))return 'This table is already saved.'
+  next.tables.push({name:f.titleText.trim(),rows})
+ }else for(let x of items){
+  if(j.kind==='Tasks')next.tasks.push({...x,id:uid(),top:false,fixedDate:!!x.k})
+  if(j.kind==='Goals')next.goals.push({name:x.name,id:uid(),yr:+x.k,deadline:x.deadline,steps:[]})
+  if(j.kind==='Habits')next.habits.push({name:x.name,start:x.k,days:[0,1,2,3,4,5,6],id:uid()})
+  if(j.kind==='Notes')next.notes+=(next.notes?'\n':'')+x.name
+ }
+ if(new Blob([JSON.stringify(next)]).size>4200000)return 'Too much data. Choose a smaller row range.'
+ Object.assign(D,next)
+ if(j.kind==='Table'){tableIndex=D.tables.length-1;tablePage=0;tableSearch='';view='Tables'}
+ else if(j.kind==='Tasks'){key=items[0].k||today();view=items[0].k?'Today':'Journal'}
+ else if(j.kind==='Goals'){yr=+items[0].k;view='Goals'}
+ else if(j.kind==='Habits'){key=items[0].k;view='Habits'}
+ else view='Journal'
+ toast(items.length+' added');importJob=null;scrollTo(0,0)
+}
+function tableView(rows){
+ return '<div class=sheetScroll><table>'+rows.map((r,i)=>'<tr>'+arr(Math.max(r.length,rows[0]?.length||0),k=>'<td>'+E(r[k])+'</td>')+'</tr>').join('')+'</table></div>'
+}
+let tableIndex=0,tablePage=0,tableSearch=''
+function tableList(){
+ const a=D.tables||[]
+ if(!a.length)return panel('Tables',empty('Insert a spreadsheet to see it here.'),12,'list',act('+ Insert','insertMenu()'))
+ tableIndex=Math.min(tableIndex,a.length-1)
+ return panel('Tables',row(a.map((x,i)=>B(E(x.name),'tableIndex='+i+';tablePage=0;tableSearch="";render()','btn '+(i===tableIndex?'hot':''))).join(''))+'<input type=search placeholder="Search all columns" value="'+E(tableSearch)+'" oninput="tableSearch=this.value;tablePage=0;showRows()"><div id=tableBody>'+tableBody()+'</div>'+btn('Remove this table','removeTable()'),12,'list',act('+ Insert','insertMenu()'))
+}
+function tableBody(){
+ const [h,...a]=D.tables[tableIndex].rows,rows=a.filter(r=>r.join(' ').toLowerCase().includes(tableSearch.toLowerCase()))
+ tablePage=Math.min(tablePage,Math.max(0,Math.ceil(rows.length/25)-1))
+ let n=tablePage*25
+ return tableView([h,...rows.slice(n,n+25)])+end(btn('Previous','tablePage=Math.max(0,tablePage-1);showRows()')+empty((rows.length?n+1:0)+'–'+Math.min(rows.length,n+25)+' of '+rows.length)+btn('Next','tablePage++;showRows()'))
+}
+function showRows(){$('#tableBody').innerHTML=tableBody()}
+function removeTable(){if(confirm('Remove this saved table? Imported planner items will remain.')){D.tables.splice(tableIndex,1);tablePage=0;tableSearch='';render()}}
+
 function upgrade(){
+ if(!Array.isArray(D.tables))D.tables=[]
  D.records??=[];D.sessions??=[];D.photos??=[];D.rewards??=[];D.layout??=cardNames.map((name,i)=>({name,i}));D.auto??=true;D.pomo??=[25,5];D.challenge??=20;D.goals.forEach(g=>g.id??=uid())
  if(demo&&!D.example2){D.example2=true;for(let j=0;j<16;j++)D.sessions.push({k:shift(today(),-j),min:25*(1+j%4),name:'CFA study'});D.tasks.filter(t=>t.k===today()).forEach((t,i)=>{t.important=i%2===0;t.urgent=i===4})}
  if(!demo&&D.auto&&D.rolled!==today()){roll();D.rolled=today()}
 }
-function roll(){for(let t of D.tasks)if(t.k&&t.k<today()&&!t.done){t.original??=t.k;t.k=today();if(tasks(t.k).filter(x=>x.top).length>3)t.top=false}}
+function roll(){for(let t of D.tasks)if(!t.fixedDate&&t.k&&t.k<today()&&!t.done){t.original??=t.k;t.k=today();if(tasks(t.k).filter(x=>x.top).length>3)t.top=false}}
 function syncStatus(s){statusText=s;if($('#status'))$('#status').textContent=s}
 
 function init(){load();syncStatus('Local storage');render()}
@@ -127,9 +337,9 @@ function profile(){if(owner)return signInPanel();demo=!demo;try{localStorage.fms
 function resolveSync(){if(owner)signInPanel();else go('Settings')}
 function render(){
  upgrade();stylePage();document.body.classList.toggle('quiet',quiet&&view==='Focus')
- let html=({Today:day,Planner:planner,Week:week,Goals:()=>annual()+vision(),Habits:habitsPage,Focus:focusPage,Analytics:analytics,Life:life,Journal:()=>journal()+notes(),Settings:()=>settings()+me()})[view]()
- $('main').innerHTML='<header><div class="row logo"><i>'+icon('spark')+'</i> DAILY FMS</div><nav class="'+(expanded?'open':'')+'">'+B(icon('M3 6h18M3 12h18M3 18h18')+'<span>Menu</span>','expanded=!expanded;render()','','Menu')+names.map((v,i)=>B(icon(icons[i])+'<span>'+v+'</span>',"go('"+v+"'"+(i===0?',today()':'')+")",view===v?'active':'',v)).join('')+'</nav><div class="row wrap">'+act(owner?'Account':configured?'Sign in':'Cloud sync','cloudChoice()')+(demo?btn('Sample · Start mine','profile()'):'<button class=status title="Storage and backups" id=status onclick="resolveSync()">'+statusText+'</button>')+(view==='Today'?B(icon('M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z'),"customize()",'btn','Edit layout'):'')+'<div class=clock></div></div></header><div class=grid>'+html+'</div>'
- if(view==='Today'){let grid=$('.grid'),cards=[...grid.children];grid.replaceChildren();for(let c of D.layout){let el=cards[c.i];if(!el||c.hidden)continue;if(c.size){el.style.setProperty('--n',c.size);el.classList.toggle('full',+c.size===12)}grid.append(el)}}
+ let html=({Tables:tableList,Today:day,Planner:planner,Week:week,Goals:()=>annual()+vision(),Habits:habitsPage,Focus:focusPage,Analytics:analytics,Life:life,Journal:()=>journal()+notes(),Settings:()=>settings()+me()})[view]()
+ $('main').innerHTML='<header><div class="row logo"><i>'+icon('spark')+'</i> DAILY FMS</div><nav class="'+(expanded?'open':'')+'">'+B(icon('M3 6h18M3 12h18M3 18h18')+'<span>Menu</span>','expanded=!expanded;render()','','Menu')+names.map((v,i)=>B(icon(icons[i])+'<span>'+v+'</span>',"go('"+v+"'"+(i===0?',today()':'')+")",view===v?'active':'',v)).join('')+'</nav><div class="row wrap">'+act('+ Insert','insertMenu()')+act(owner?'Account':configured?'Sign in':'Cloud sync','cloudChoice()')+(demo?btn('Sample · Start mine','profile()'):'<button class=status title="Storage and backups" id=status onclick="resolveSync()">'+statusText+'</button>')+(view==='Today'?B(icon('M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z'),"customize()",'btn','Edit layout'):'')+'<div class=clock></div></div></header><div class=grid>'+html+'</div>'
+ if(view==='Today'){let grid=$('.grid'),cards=[...grid.children];grid.replaceChildren();for(let c of D.layout){let el=cards[c.i];if(!el||c.hidden)continue;if(c.size){el.style.setProperty('--n',c.size);el.classList.toggle('full',+c.size===12)}grid.append(el)}if(D.tables.length)grid.insertAdjacentHTML('beforeend',panel('Saved tables',row(D.tables.map((t,i)=>btn(E(t.name)+' · '+(t.rows.length-1)+' rows',"tableIndex="+i+";tablePage=0;tableSearch='';go('Tables')")).join('')),12,'list',add('insertMenu()')))}
  document.querySelectorAll('.week .event').forEach(el=>{el.draggable=true;el.ondragstart=e=>dragTask(e,+el.getAttribute('onclick').match(/\d+/)[0])})
  $('nav .active')?.scrollIntoView({block:'nearest',inline:'nearest'});tick();timerDisplay();save()
 }
@@ -244,6 +454,7 @@ if(configured&&typeof document.createElement==='function'){const sdk=document.cr
 setInterval(()=>{timerDisplay();let now=new Date(),stamp=today()+pad(now.getHours())+pad(now.getMinutes());if(lastMinute!==stamp){tick();lastMinute=stamp;if(lastDate!==today()){if(key===lastDate)key=today();lastDate=today();render()}if(D.alerts)tasks(today()).filter(t=>!t.done&&t.time===pad(now.getHours())+':'+pad(now.getMinutes())).forEach(t=>notify(t.name))}},1000)
 
 function validBackup(x){
+ if(x.tables&&(!Array.isArray(x.tables)||x.tables.some(t=>typeof t.name!=='string'||!Array.isArray(t.rows)||!t.rows.length||!t.rows.every(Array.isArray))))return false
  const dayKey=k=>/^\d{4}-\d\d-\d\d$/.test(k)&&iso(date(k))===k
  const num=n=>Number.isFinite(+n)&&String(n).trim()!==''
  return x.tasks.every(t=>(!t.k||dayKey(t.k))&&(!t.time||/^\d\d:\d\d$/.test(t.time))&&(!t.minutes||num(t.minutes)))&&x.habits.every(h=>dayKey(h.start))&&Object.values(x.logs).every(l=>l.m.every(num)&&num(l.mood)&&num(l.energy))&&x.target.every(num)&&Object.values(x.years).every(y=>y.scores.every(num))&&x.goals.every(g=>Number.isInteger(g.yr)&&(!g.deadline||dayKey(g.deadline))&&(!g.start||dayKey(g.start))&&(!g.depth||g.depth<=4)&&(!g.parent||x.goals.some(p=>p.id===g.parent&&(p.depth||0)+1===g.depth)))&&(x.rewards||[]).every(r=>num(r.xp))&&(x.sessions||[]).every(s=>dayKey(s.k)&&num(s.min))&&(x.records||[]).every(r=>dayKey(r.date))&&(!x.challenge||num(x.challenge))&&(!x.exam||dayKey(x.exam))&&(!x.layout||x.layout.every(c=>cardNames[c.i]===c.name))
