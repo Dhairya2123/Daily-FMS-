@@ -127,6 +127,7 @@ function importLocal(){
 }
 async function logoutCloud(){
  if(writing||otherCopy||(cloudActive&&JSON.stringify(D)!==baseline))return toast('Save or resolve pending edits before signing out.')
+ if(typeof deviceOwner==='function'&&deviceOwner()===owner){try{await stopPush()}catch{return toast('Could not unregister notifications. Check your connection and retry.')}}
  const {error}=await db.auth.signOut({scope:'local'})
  if(error)toast('Could not sign out. Retry when online.')
 }
