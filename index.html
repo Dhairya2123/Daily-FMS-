@@ -342,12 +342,22 @@ function init(){load();syncStatus('Local storage');render()}
 function profile(){if(owner)return signInPanel();demo=!demo;try{localStorage.fmsProfile=demo?'demo':'personal';D=JSON.parse(localStorage.getItem('dailyFMS3'+demo))}catch{D=null}if(!D)demo?sample():D=fresh();view='Today';key=today();quiet=false;render()}
 function resolveSync(){if(owner)signInPanel();else go('Settings')}
 function render(){
+ const pageX=window.scrollX,pageY=window.scrollY
  upgrade();stylePage();document.body.classList.toggle('quiet',quiet&&view==='Focus')
  let html=({Tables:tableList,Today:day,Planner:planner,Week:week,Goals:()=>annual()+vision(),Habits:habitsPage,Focus:focusPage,Analytics:analytics,Life:life,Journal:()=>journal()+notes(),Settings:()=>settings()+me()})[view]()
  $('main').innerHTML='<header><div class="row logo"><i>'+icon('spark')+'</i> DAILY FMS</div><nav class="'+(expanded?'open':'')+'">'+B(icon('M3 6h18M3 12h18M3 18h18')+'<span>Menu</span>','expanded=!expanded;render()','','Menu')+names.map((v,i)=>B(icon(icons[i])+'<span>'+v+'</span>',"go('"+v+"'"+(i===0?',today()':'')+")",view===v?'active':'',v)).join('')+'</nav><div class="row wrap">'+act('+ Insert','insertMenu()')+act(owner?'Account':configured?'Sign in':'Cloud sync','cloudChoice()')+(demo?btn('Sample · Start mine','profile()'):'<button class=status title="Storage and backups" id=status onclick="resolveSync()">'+statusText+'</button>')+(view==='Today'?B(icon('M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z'),"customize()",'btn','Edit layout'):'')+'<div class=clock></div></div></header><div class=grid>'+html+'</div>'
  if(view==='Today'){let grid=$('.grid'),cards=[...grid.children];grid.replaceChildren();for(let c of D.layout){let el=cards[c.i];if(!el||c.hidden)continue;if(c.size){el.style.setProperty('--n',c.size);el.classList.toggle('full',+c.size===12)}grid.append(el)}if(D.tables.length)grid.insertAdjacentHTML('beforeend',panel('Saved tables',row(D.tables.map((t,i)=>btn(E(t.name)+' · '+(t.rows.length-1)+' rows',"tableIndex="+i+";tablePage=0;tableSearch='';go('Tables')")).join('')),12,'list',add('insertMenu()')))}
  document.querySelectorAll('.week .event').forEach(el=>{el.draggable=true;el.ondragstart=e=>dragTask(e,+el.getAttribute('onclick').match(/\d+/)[0])})
- $('nav .active')?.scrollIntoView({block:'nearest',inline:'nearest'});tick();timerDisplay();save()
+ // Scroll only within the navigation bar so updates keep the dashboard in place.
+ const tab=$('nav .active')
+ if(tab){
+  const nav=tab.parentElement, box=nav.getBoundingClientRect(), item=tab.getBoundingClientRect()
+  nav.scrollLeft+=Math.min(0,item.left-box.left)+Math.max(0,item.right-box.right)
+  nav.scrollTop+=Math.min(0,item.top-box.top)+Math.max(0,item.bottom-box.bottom)
+ }
+ tick();timerDisplay()
+ window.scrollTo(pageX,pageY)
+ save()
 }
 function customize(){
  let list=structuredClone(D.layout),drag
