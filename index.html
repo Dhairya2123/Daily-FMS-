@@ -387,6 +387,15 @@ tile(5,3,'moon','<h2>Sleep</h2><div class=dial>☾ '+l.m[1]+'h</div><input type=
 tile(9,3,'feel','<h2>How do you feel?</h2><div class=end>'+['😔','🙁','😐','🙂','😊'].map((m,i)=>B(m,'log(key).mood='+(i+1)+';log(key).journalMood=true;render()',l.mood==i+1?'chosen':'',['Bad','Down','Okay','Good','Great'][i])).join('')+'</div><small>Energy · '+l.energy+' / 5</small><input type=range min=0 max=5 aria-label=Energy value="'+l.energy+'" onchange="log(key).energy=+this.value;render()">'+B('Open journal →',"go(\'Journal\')",'btn') )
 }
 
+function accountTotal(type,month){
+ const latest=new Map()
+ for(const r of D.records){
+  if(r.group!==2||r.type!==type||r.date.slice(0,7)>month)continue
+  const id=['Balance','Debt'].includes(type)?r.name.trim().toLowerCase():r.name
+  if(!latest.has(id)||latest.get(id).date<=r.date)latest.set(id,r)
+ }
+ return [...latest.values()].reduce((sum,r)=>sum+Math.round(Number(r.value)*100),0)
+}
 function budgetPage(){
  const month=key.slice(0,7), rows=D.records.filter(r=>r.group===2&&r.date.startsWith(month)).reverse().sort((a,b)=>b.date.localeCompare(a.date))
  const cents=r=>Math.round(Number(r.value)*100), money=n=>inr(n/100)
@@ -399,11 +408,7 @@ function budgetPage(){
   if(!cats.has(id))cats.set(id,{name:n,Budget:0,Expense:0})
   cats.get(id)[r.type]+=cents(r)
  }
- const balances=t=>{
-  let latest=new Map()
-  for(const r of D.records)if(r.group===2&&r.type===t&&r.date.slice(0,7)<=month&&(!latest.has(r.name)||latest.get(r.name).date<=r.date))latest.set(r.name,r)
-  return [...latest.values()].reduce((s,r)=>s+cents(r),0)
- }
+ const balances=t=>accountTotal(t,month)
  const action=(label,t)=>B(label,"record(-1,'"+t+"')")
  return `<div class=wallet><div class=pair><h1>Budget planner</h1>${B('+ Entry','record()','btn hot')}</div>
  <div class=month>${B(icon('M15 5l-7 7 7 7'),"go('Budget',nextMonth(key,-1))",'','Previous month')}${B(fmt(key,{month:'long',year:'numeric'}),"go('Budget',today())",'','Current month')}${B(icon('M9 5l7 7-7 7'),"go('Budget',nextMonth(key,1))",'','Next month')}</div>
@@ -413,7 +418,7 @@ function budgetPage(){
  <div class=duo><div><small>Income</small><b>${money(income)}</b></div><div><small>Expenses</small><b>${money(spent)}</b></div></div></div>
  <div class=cashActions>${action('+ Expense','Expense')+action('+ Income','Income')+action('Set limit','Budget')}</div>
  <h2>Categories</h2><div class=ledger>${[...cats.values()].sort((a,b)=>b.Expense-a.Expense).map(({name,Budget:m,Expense:v})=>'<div class=cat><div class=pair><b>'+E(name)+'</b><span>'+money(v)+(m?' / '+money(m):'')+'</span></div>'+(m?meter(v,m):'')+'<small class="'+(m&&v>m?'red':'')+'">'+(!m?'No limit':money(Math.abs(m-v))+(v>m?' over limit':' left'))+'</small></div>').join('')||'<small>Add a limit such as Food, then use the same category for expenses. Limits add up to your monthly budget.</small>'}</div>
- <h2>Monthly overview</h2><div class=ledger>${[['Income less expenses',income-spent],['Savings',total('Savings')],['Savings goal',total('Savings goal')],['Invested',total('Investment')],['Net worth at month end',balances('Asset')-balances('Liability')]].map(([k,v])=>'<div class=pair style="padding:5px 0">'+k+'<b>'+money(v)+'</b></div>').join('')}</div>
+ <h2>Monthly overview</h2><div class=ledger>${[['Income less expenses',income-spent],['Savings',total('Savings')],['Savings goal',total('Savings goal')],['Invested',total('Investment')],['Balance',balances('Balance')],['Debt',balances('Debt')],['Net worth at month end',balances('Asset')+balances('Balance')-balances('Debt')-balances('Liability')]].map(([k,v])=>'<div class=pair style="padding:5px 0">'+k+'<b>'+money(v)+'</b></div>').join('')}</div>
  <h2>Entries · ${rows.length}</h2><div class=ledger>${rows.map(r=>B('<span>'+E(r.name)+'<small>'+fmt(r.date)+' · '+E(r.type)+'</small>'+(r.note?'<small>'+E(r.note)+'</small>':'')+'</span><b class="'+(r.type==='Income'?'green':r.type==='Expense'?'red':'')+'">'+money(cents(r))+'</b>','record('+D.records.indexOf(r)+')','itemCash pair')).join('')||'<small>No entries this month.</small>'}</div></div>`
 }
 
@@ -569,7 +574,7 @@ function report(a){let rows=a.map(statsFor),total=f=>sum(rows.map(r=>r[f])),all=
  panel('Workload review',empty(open.length+' pending · '+(minutes/60).toFixed(1)+' estimated hours')+a.filter(k=>sum(tasks(k).filter(t=>!t.done).map(t=>t.minutes||30))>480).map(k=>empty(fmt(k)+' · Over 8 hours scheduled. Consider moving lower priorities.')).join('')+empty(over.length?'Revisit overdue items first.':'No overdue work in this period.')+open.map(t=>entry(t)).join(''),6,'list')+panel('Accomplishments',done.map(t=>'<div class=line>✓ '+E(t.name)+'</div>').join('')||empty('Check off a task to add it here.'),6,'star')}
 function csvReport(k,n){let rows=range(k,n).map(statsFor);download('FMS-'+k+'.csv','\ufeff'+[Object.keys(rows[0]),...rows.map(Object.values)].map(x=>x.join(',')).join('\r\n'),'text/csv')}
 function analytics(){let a=period?monthDays(key):range(monday(key),7);return panel('Performance',tabs(['Weekly','Monthly'],period,'period')+row(btn('Previous',"go('Analytics',period?nextMonth(key,-1):shift(key,-7))")+btn('Current',"go('Analytics',today())")+btn('Next',"go('Analytics',period?nextMonth(key,1):shift(key,7))")))+report(a)+achievements()}
-const subjects=['Ethics','Quantitative Methods','Economics','Financial Statement Analysis','Corporate Issuers','Equity','Fixed Income','Derivatives','Alternative Investments','Portfolio Management'],types=[['Syllabus','Mock','Practice','Revision'],['Application','Interview','Skill','Certification'],['Income','Expense','Budget','Savings goal','Savings','Investment','Asset','Liability'],['Weight','Workout','Screen time','Meditation','Digital detox']],stages=['Saved','Applied','Interview','Offer','Rejected','Complete'],unitMap={Weight:'kg',Workout:'min','Screen time':'min',Meditation:'min','Digital detox':'min',Skill:'%',Certification:'%',Syllabus:'%'}
+const subjects=['Ethics','Quantitative Methods','Economics','Financial Statement Analysis','Corporate Issuers','Equity','Fixed Income','Derivatives','Alternative Investments','Portfolio Management'],types=[['Syllabus','Mock','Practice','Revision'],['Application','Interview','Skill','Certification'],['Income','Expense','Balance','Debt','Budget','Savings goal','Savings','Investment','Asset','Liability'],['Weight','Workout','Screen time','Meditation','Digital detox']],stages=['Saved','Applied','Interview','Offer','Rejected','Complete'],unitMap={Weight:'kg',Workout:'min','Screen time':'min',Meditation:'min','Digital detox':'min',Skill:'%',Certification:'%',Syllabus:'%'}
 function record(i=-1,chosen){
  const group=view==='Budget'?2:lifeTab
  chosen??=types[group][0]
@@ -580,8 +585,10 @@ function record(i=-1,chosen){
  else if(unitMap[type]||group===2)body+=field(group===2?'Amount (₹)':type+' · '+unitMap[type],'value',x.value,'number','min=0 required step=any '+(unitMap[type]==='%'?'max=100':''))
  body+=field('Notes / next step','note',x.note,'area')+field('Add reminder task on','remind','','date')
  if(group===2){
- const options=[...new Set(D.records.filter(r=>r.group===2&&['Budget','Expense'].includes(r.type)).map(r=>r.name))]
+ const snapshot=type==='Balance'||type==='Debt'
+ const options=[...new Set(D.records.filter(r=>r.group===2&&(snapshot?r.type===type:['Budget','Expense'].includes(r.type))).map(r=>r.name))]
  body=body.replace('name="name"','name="name" list="cashNames"')+'<datalist id=cashNames>'+options.map(n=>'<option value="'+E(n)+'"></option>').join('')+'</datalist>'
+ if(snapshot)body+='<small>Enter the '+(type==='Debt'?'amount still owed':'current account balance')+'. Use the same name to update it or enter ₹0 to clear it. Avoid listing it again as an '+(type==='Debt'?'existing liability':'asset')+'.</small>'
  if(type==='Budget')body+='<small>Each limit adds to the monthly total. Tap an existing entry to change its limit.</small>'
  }
  window.changeRecord=v=>{if(i>=0){x={...x,type:v};return toast('Create a new entry to change the type.')}record(-1,v)}
@@ -596,8 +603,8 @@ function life(){
  let perf=t=>{let m=all.filter(x=>x.type===t);return m.length?ratio(sum(m.map(x=>x.value)),sum(m.map(x=>x.total)))+'%':'—'}
  html+=panel('CFA Level I',kpis({'Exam countdown':D.exam?delta(D.exam,today())+'d':'—','Syllabus':Math.round(avg(subjects.map(n=>+latest('Syllabus',n))))+'%','Mock score':perf('Mock'),'Practice accuracy':perf('Practice')})+row(btn('Exam date','examDate()')+btn('Log mock',"record(-1,'Mock')")+btn('Schedule revision',"record(-1,'Revision')"))+empty('All-time subject progress · Accuracy below 70% flags a review.')+subjects.map(s=>{let tests=all.filter(x=>x.name===s&&x.total),p=ratio(sum(tests.map(x=>x.value)),sum(tests.map(x=>x.total)));return end(E(s)+empty(latest('Syllabus',s)+'% covered'+(tests.length?' · '+p+'% correct'+(p<70?' · Review':''):'')))+bar(latest('Syllabus',s))}).join(''))
  }else if(lifeTab===1){html+=panel('Application pipeline',kpis(Object.fromEntries(stages.map(s=>[s,all.filter(x=>x.type==='Application'&&x.stage===s).length])))+empty('Edit an application below to update its stage. Record interview preparation, skills and certifications separately.')+all.filter(x=>unitMap[x.type]).map(x=>end(E(x.name)+empty(x.value+'%'))+bar(x.value)).join(''))}
- else if(lifeTab===2){let balance=t=>sum([...new Set(all.filter(x=>x.type===t&&x.date<nextMonth(key,1)).map(x=>x.name))].map(n=>all.find(x=>x.name===n&&x.type===t&&x.date<nextMonth(key,1)).value))
- html+=panel(titleDate(key),kpis({'Income':inr(total('Income')),'Expenses':inr(total('Expense')),'Income less expenses':inr(total('Income')-total('Expense')),'Invested':inr(total('Investment')),'Net worth':inr(balance('Asset')-balance('Liability'))})+empty('Budget · '+inr(total('Expense'))+' of '+inr(total('Budget')))+bar(ratio(total('Expense'),total('Budget')))+empty('Savings · '+inr(total('Savings'))+' of '+inr(total('Savings goal')))+bar(ratio(total('Savings'),total('Savings goal')))+empty('Net worth uses the last balance per named asset or liability through this month.'))}
+ else if(lifeTab===2){const balance=t=>accountTotal(t,key.slice(0,7))
+ html+=panel(titleDate(key),kpis({'Income':inr(total('Income')),'Expenses':inr(total('Expense')),'Income less expenses':inr(total('Income')-total('Expense')),'Invested':inr(total('Investment')),'Balance':inr(balance('Balance')/100),'Debt':inr(balance('Debt')/100),'Net worth':inr((balance('Asset')+balance('Balance')-balance('Liability')-balance('Debt'))/100)})+empty('Budget · '+inr(total('Expense'))+' of '+inr(total('Budget')))+bar(ratio(total('Expense'),total('Budget')))+empty('Savings · '+inr(total('Savings'))+' of '+inr(total('Savings goal')))+bar(ratio(total('Savings'),total('Savings goal')))+empty('Net worth uses the latest amount per account through this month. Balances and assets add to it. Debts and liabilities reduce it.'))}
  else{let sleeps=monthDays(key).map(k=>D.logs[k]?.m[1]).filter(Boolean)
  html+=panel(titleDate(key),kpis({'Latest weight':latest('Weight')?latest('Weight')+' kg':'—','Workouts':total('Workout')+'m','Screen time':total('Screen time')+'m','Meditation':total('Meditation')+'m','Detox':total('Digital detox')+'m','Sleep target':ratio(sleeps.filter(x=>x>=D.target[1]).length,sleeps.length)+'%'})+empty('Sleep target counts logged nights only. Use a dated workout entry and reminder to plan a session.'))}
  return html+panel('Entries · '+titleDate(key),a.map(x=>'<div class=line>'+end(B(E(x.type+' · '+x.name),'record('+D.records.indexOf(x)+')','grow')+empty(fmt(x.date)+' · '+E(x.stage||'')+' '+(lifeTab===2?inr(x.value):E(x.value)+(x.total?'/'+E(x.total):unitMap[x.type]||''))))+empty(E(x.note))+'</div>').join('')||empty('Add your first entry for this month.'))}
